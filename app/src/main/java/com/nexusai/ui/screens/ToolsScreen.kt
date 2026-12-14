@@ -2,7 +2,6 @@ package com.nexusai.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,107 +17,66 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.SmartToy
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nexusai.data.FeatureModule
-import com.nexusai.data.FeatureModules
+import com.nexusai.ui.components.NexusListCard
 import com.nexusai.ui.theme.NexusPalette
+
+private data class ToolItem(
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector
+)
+
+private val toolItems = listOf(
+    ToolItem("ИИ-агенты", "Автономные помощники", Icons.Outlined.SmartToy),
+    ToolItem("Программирование", "Генерация и помощь с кодом", Icons.Outlined.Code),
+    ToolItem("Генерация контента", "Текст, изображения и другое", Icons.Outlined.AutoAwesome),
+    ToolItem("Анализ файлов", "Анализ документов и кода", Icons.Outlined.Description),
+    ToolItem("Переводчик", "Многоязычный перевод", Icons.Outlined.Translate),
+    ToolItem("Голосовой помощник", "Голосовой режим", Icons.Outlined.Mic)
+)
 
 @Composable
 fun ToolsScreen(
-    onModuleClick: (String) -> Unit,
-    modifier: Modifier = Modifier
+    onNotice: (String) -> Unit
 ) {
-    val modules = FeatureModules.all
-
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(NexusPalette.Background)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Spacer(modifier = Modifier.height(6.dp))
-
-        Text(
-            text = "ИНСТРУМЕНТЫ",
-            color = NexusPalette.Cyan,
-            fontFamily = FontFamily.Monospace,
-            fontSize = 10.sp,
-            letterSpacing = 1.2.sp
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Направления",
-            style = MaterialTheme.typography.headlineMedium,
-            color = NexusPalette.TextPrimary
-        )
-
-        Spacer(modifier = Modifier.height(7.dp))
-
-        Text(
-            text = "Выберите карточку, чтобы открыть экран-заглушку.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = NexusPalette.TextSecondary
-        )
-
-        Spacer(modifier = Modifier.height(18.dp))
-
         NotConnectedNotice()
 
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                ToolModuleCard(
-                    feature = modules[0],
-                    modifier = Modifier.weight(1f),
-                    onClick = { onModuleClick(modules[0].id) }
-                )
-
-                ToolModuleCard(
-                    feature = modules[1],
-                    modifier = Modifier.weight(1f),
-                    onClick = { onModuleClick(modules[1].id) }
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                ToolModuleCard(
-                    feature = modules[2],
-                    modifier = Modifier.weight(1f),
-                    onClick = { onModuleClick(modules[2].id) }
-                )
-
-                ToolModuleCard(
-                    feature = modules[3],
-                    modifier = Modifier.weight(1f),
-                    onClick = { onModuleClick(modules[3].id) }
-                )
-            }
+        toolItems.forEach { tool ->
+            NexusListCard(
+                icon = tool.icon,
+                title = tool.title,
+                subtitle = tool.subtitle,
+                onClick = {
+                    onNotice("«${tool.title}» пока не подключён.")
+                }
+            )
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(6.dp))
     }
 }
 
@@ -133,7 +91,7 @@ private fun NotConnectedNotice() {
             .background(NexusPalette.Surface)
             .border(
                 width = 1.dp,
-                color = NexusPalette.Warning.copy(alpha = 0.24f),
+                color = NexusPalette.Warning.copy(alpha = 0.30f),
                 shape = shape
             )
             .padding(14.dp),
@@ -142,7 +100,7 @@ private fun NotConnectedNotice() {
         Box(
             modifier = Modifier
                 .padding(top = 5.dp)
-                .size(7.dp)
+                .size(8.dp)
                 .background(NexusPalette.Warning, CircleShape)
         )
 
@@ -152,98 +110,17 @@ private fun NotConnectedNotice() {
             Text(
                 text = "Функции не подключены",
                 color = NexusPalette.TextPrimary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold
             )
 
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "ИИ и внешние сервисы не используются. Все разделы ниже — заглушки.",
+                text = "ИИ и внешние сервисы не используются. Все инструменты ниже пока заглушки.",
                 color = NexusPalette.TextSecondary,
-                fontSize = 11.sp,
-                lineHeight = 16.sp
-            )
-        }
-    }
-}
-
-@Composable
-private fun ToolModuleCard(
-    feature: FeatureModule,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    val shape = RoundedCornerShape(18.dp)
-
-    Column(
-        modifier = modifier
-            .height(140.dp)
-            .clip(shape)
-            .background(NexusPalette.Surface)
-            .border(
-                width = 1.dp,
-                color = feature.accent.copy(alpha = 0.24f),
-                shape = shape
-            )
-            .clickable(onClick = onClick)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(feature.accent.copy(alpha = 0.13f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = feature.icon,
-                contentDescription = null,
-                tint = feature.accent,
-                modifier = Modifier.size(18.dp)
-            )
-        }
-
-        Column {
-            Text(
-                text = feature.title,
-                color = NexusPalette.TextPrimary,
                 fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(2.dp))
-
-            Text(
-                text = feature.subtitle,
-                color = NexusPalette.TextMuted,
-                fontSize = 9.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(5.dp)
-                    .background(NexusPalette.Warning, CircleShape)
-            )
-
-            Spacer(modifier = Modifier.width(5.dp))
-
-            Text(
-                text = "НЕ ПОДКЛЮЧЕНО",
-                color = NexusPalette.Warning,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 8.sp,
-                letterSpacing = 0.2.sp,
-                maxLines = 1
+                lineHeight = 17.sp
             )
         }
     }

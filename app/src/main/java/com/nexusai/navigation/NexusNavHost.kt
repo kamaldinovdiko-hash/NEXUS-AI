@@ -2,8 +2,6 @@ package com.nexusai.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -12,10 +10,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.nexusai.data.FeatureModules
+import com.nexusai.ui.screens.HistoryScreen
 import com.nexusai.ui.screens.HomeScreen
 import com.nexusai.ui.screens.PlaceholderScreen
+import com.nexusai.ui.screens.ProjectsScreen
+import com.nexusai.ui.screens.SettingsScreen
 import com.nexusai.ui.screens.ToolsScreen
-import com.nexusai.ui.theme.NexusPalette
 import com.nexusai.viewmodel.NexusViewModel
 
 @Composable
@@ -44,42 +44,19 @@ fun NexusNavHost(
         }
 
         composable(NexusRoutes.HISTORY) {
-            PlaceholderScreen(
-                title = "История",
-                eyebrow = "WORKSPACE / HISTORY",
-                description = "История появится после подключения функций ассистента. Сейчас сообщения не отправляются и не сохраняются.",
-                icon = Icons.Outlined.History
-            )
+            HistoryScreen(onNotice = onNotice)
         }
 
         composable(NexusRoutes.PROJECTS) {
-            val projects = FeatureModules.byId("projects")
-
-            PlaceholderScreen(
-                title = projects?.title ?: "Проекты",
-                eyebrow = "WORKSPACE / PROJECTS",
-                description = projects?.description
-                    ?: "Рабочее пространство проектов пока не подключено.",
-                icon = projects?.icon ?: Icons.Outlined.FolderOpen,
-                accent = projects?.accent ?: NexusPalette.Primary
-            )
+            ProjectsScreen(onNotice = onNotice)
         }
 
         composable(NexusRoutes.TOOLS) {
-            ToolsScreen(
-                onModuleClick = { moduleId ->
-                    navController.navigateToModule(moduleId)
-                }
-            )
+            ToolsScreen(onNotice = onNotice)
         }
 
         composable(NexusRoutes.SETTINGS) {
-            PlaceholderScreen(
-                title = "Настройки",
-                eyebrow = "SYSTEM / SETTINGS",
-                description = "Настройки подключения пока недоступны. В этом прототипе модель ИИ, интернет и агент не настроены.",
-                icon = Icons.Outlined.Settings
-            )
+            SettingsScreen(onNotice = onNotice)
         }
 
         composable(
