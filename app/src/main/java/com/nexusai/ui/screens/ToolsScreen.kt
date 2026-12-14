@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nexusai.data.FeatureModule
 import com.nexusai.data.FeatureModules
-import com.nexusai.ui.components.NexusLogoMark
 import com.nexusai.ui.theme.NexusPalette
 
 @Composable
@@ -47,36 +46,9 @@ fun ToolsScreen(
             .fillMaxSize()
             .background(NexusPalette.Background)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            NexusLogoMark(modifier = Modifier.size(38.dp))
-
-            Spacer(modifier = Modifier.width(11.dp))
-
-            Column {
-                Text(
-                    text = "NEXUS AI",
-                    color = NexusPalette.TextPrimary,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.8.sp
-                )
-
-                Text(
-                    text = "TOOLS / DEMO",
-                    color = NexusPalette.TextMuted,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 8.sp,
-                    letterSpacing = 0.8.sp
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(30.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = "ИНСТРУМЕНТЫ",

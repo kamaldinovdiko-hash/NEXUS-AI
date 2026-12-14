@@ -12,8 +12,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.statusBarColor = AndroidColor.rgb(7, 9, 20)
-        window.navigationBarColor = AndroidColor.rgb(10, 13, 24)
+        window.statusBarColor = AndroidColor.rgb(5, 3, 11)
+        window.navigationBarColor = AndroidColor.rgb(9, 6, 20)
 
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false

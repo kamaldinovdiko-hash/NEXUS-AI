@@ -1,10 +1,14 @@
 package com.nexusai
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -15,10 +19,21 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nexusai.navigation.NexusNavHost
 import com.nexusai.navigation.NexusRoutes
+import com.nexusai.navigation.navigateToTab
 import com.nexusai.ui.components.NexusBottomNavigation
+import com.nexusai.ui.components.NexusDrawerContent
+import com.nexusai.ui.components.NexusTopBar
 import com.nexusai.ui.theme.NexusPalette
 import com.nexusai.viewmodel.NexusViewModel
 import kotlinx.coroutines.launch
+
+private fun subtitleFor(route: String): String = when (route) {
+    NexusRoutes.HISTORY -> "История диалогов"
+    NexusRoutes.PROJECTS -> "Ваши проекты"
+    NexusRoutes.TOOLS -> "Инструменты и функции"
+    NexusRoutes.SETTINGS -> "Настройки приложения"
+    else -> "Больше, чем просто ИИ"
+}
 
 @Composable
 fun NexusApp() {
@@ -26,6 +41,7 @@ fun NexusApp() {
     val viewModel: NexusViewModel = viewModel()
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -54,32 +70,57 @@ fun NexusApp() {
         }
     }
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = NexusPalette.Background,
-        snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
-        },
-        bottomBar = {
-            NexusBottomNavigation(
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            NexusDrawerContent(
                 selectedRoute = selectedTab,
-                onItemSelected = { destination ->
-                    navController.navigate(destination) {
-                        popUpTo(NexusRoutes.HOME) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+                onItemSelected = { route ->
+                    coroutineScope.launch { drawerState.close() }
+                    navController.navigateToTab(route)
+                },
+                onAboutClick = {
+                    coroutineScope.launch { drawerState.close() }
+                    showNotice("NEXUS AI 1.0.0 — демо-версия интерфейса. ИИ не подключён.")
                 }
             )
         }
-    ) { innerPadding ->
-        NexusNavHost(
-            navController = navController,
-            viewModel = viewModel,
-            onNotice = showNotice,
-            modifier = Modifier.padding(innerPadding)
-        )
+    ) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = NexusPalette.Background,
+            topBar = {
+                NexusTopBar(
+                    subtitle = subtitleFor(selectedTab),
+                    onMenuClick = {
+                        coroutineScope.launch { drawerState.open() }
+                    },
+                    onCrownClick = {
+                        showNotice("Подписок пока нет: ИИ и аккаунты не подключены.")
+                    },
+                    onNotice = showNotice
+                )
+            },
+            snackbarHost = {
+                SnackbarHost(hostState = snackbarHostState)
+            },
+            bottomBar = {
+                NexusBottomNavigation(
+                    selectedRoute = selectedTab,
+                    onItemSelected = { route ->
+                        navController.navigateToTab(route)
+                    }
+                )
+            }
+        ) { innerPadding ->
+            NexusNavHost(
+                navController = navController,
+                viewModel = viewModel,
+                onNotice = showNotice,
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+            )
+        }
     }
 }

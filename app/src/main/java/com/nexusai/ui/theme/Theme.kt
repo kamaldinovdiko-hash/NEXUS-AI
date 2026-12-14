@@ -6,11 +6,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val NexusDarkColorScheme = darkColorScheme(
-    primary = NexusPalette.Primary,
-    onPrimary = NexusPalette.Background,
-    secondary = NexusPalette.Cyan,
+    primary = NexusPalette.Violet,
+    onPrimary = Color.White,
+    secondary = NexusPalette.Primary,
     onSecondary = NexusPalette.Background,
-    tertiary = NexusPalette.Mint,
+    tertiary = NexusPalette.Cyan,
     background = NexusPalette.Background,
     onBackground = NexusPalette.TextPrimary,
     surface = NexusPalette.Surface,

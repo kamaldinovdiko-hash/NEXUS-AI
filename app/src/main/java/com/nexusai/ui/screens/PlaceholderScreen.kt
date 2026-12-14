@@ -33,7 +33,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nexusai.ui.components.NexusLogoMark
 import com.nexusai.ui.theme.NexusPalette
 
 @Composable
@@ -42,7 +41,7 @@ fun PlaceholderScreen(
     eyebrow: String,
     description: String,
     icon: ImageVector,
-    accent: Color = NexusPalette.Cyan,
+    accent: Color = NexusPalette.Primary,
     onBack: (() -> Unit)? = null
 ) {
     Column(
@@ -50,15 +49,13 @@ fun PlaceholderScreen(
             .fillMaxSize()
             .background(NexusPalette.Background)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (onBack == null) {
-                NexusLogoMark(modifier = Modifier.size(38.dp))
-            } else {
+            if (onBack != null) {
                 IconButton(
                     onClick = onBack,
                     modifier = Modifier
@@ -72,30 +69,20 @@ fun PlaceholderScreen(
                         tint = NexusPalette.TextPrimary
                     )
                 }
+
+                Spacer(modifier = Modifier.width(12.dp))
             }
 
-            Spacer(modifier = Modifier.width(11.dp))
-
-            Column {
-                Text(
-                    text = "NEXUS AI",
-                    color = NexusPalette.TextPrimary,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.8.sp
-                )
-
-                Text(
-                    text = eyebrow,
-                    color = NexusPalette.TextMuted,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 8.sp,
-                    letterSpacing = 0.8.sp
-                )
-            }
+            Text(
+                text = eyebrow,
+                color = NexusPalette.TextMuted,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.sp,
+                letterSpacing = 0.8.sp
+            )
         }
 
-        Spacer(modifier = Modifier.height(34.dp))
+        Spacer(modifier = Modifier.height(28.dp))
 
         Box(
             modifier = Modifier
@@ -112,7 +99,7 @@ fun PlaceholderScreen(
                     )
                     .border(
                         width = 1.dp,
-                        color = accent.copy(alpha = 0.2f),
+                        color = accent.copy(alpha = 0.25f),
                         shape = CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -126,7 +113,7 @@ fun PlaceholderScreen(
                             width = 1.dp,
                             brush = Brush.linearGradient(
                                 colors = listOf(
-                                    accent.copy(alpha = 0.6f),
+                                    accent.copy(alpha = 0.7f),
                                     NexusPalette.Violet.copy(alpha = 0.5f)
                                 )
                             ),
@@ -191,7 +178,7 @@ fun PlaceholderScreen(
                     text = "NOT CONNECTED",
                     color = NexusPalette.Warning,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp
                 )
@@ -211,7 +198,7 @@ fun PlaceholderScreen(
             Text(
                 text = "Демо-заглушка",
                 color = NexusPalette.TextPrimary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold
             )
 
@@ -220,8 +207,8 @@ fun PlaceholderScreen(
             Text(
                 text = "Внешние сервисы не вызываются. Этот экран показывает только состояние интерфейса.",
                 color = NexusPalette.TextMuted,
-                fontSize = 12.sp,
-                lineHeight = 18.sp
+                fontSize = 13.sp,
+                lineHeight = 19.sp
             )
         }
     }

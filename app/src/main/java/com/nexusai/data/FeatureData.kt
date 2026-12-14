@@ -23,34 +23,34 @@ object FeatureModules {
     val all = listOf(
         FeatureModule(
             id = "programming",
-            title = "Programming",
-            subtitle = "Код и разработки",
+            title = "Программирование",
+            subtitle = "Код и разработка",
             icon = Icons.Outlined.Code,
-            accent = NexusPalette.Cyan,
+            accent = NexusPalette.Violet,
             description = "Экран режима программирования. Модель ИИ и инструменты запуска кода не подключены."
         ),
         FeatureModule(
             id = "games",
-            title = "Games",
-            subtitle = "Игры и идеи",
+            title = "Игры",
+            subtitle = "2D и 3D проекты",
             icon = Icons.Outlined.SportsEsports,
             accent = NexusPalette.Violet,
             description = "Здесь будет раздел игровых идей и прототипов. Генерация и запуск игр пока недоступны."
         ),
         FeatureModule(
             id = "projects",
-            title = "Projects",
-            subtitle = "Рабочее пространство",
+            title = "Проекты",
+            subtitle = "Создание приложений",
             icon = Icons.Outlined.FolderOpen,
-            accent = NexusPalette.Blue,
+            accent = NexusPalette.Primary,
             description = "Рабочее пространство проектов пока не подключено. Проекты не создаются и не сохраняются."
         ),
         FeatureModule(
             id = "internet",
-            title = "Internet",
-            subtitle = "Поиск отключён",
+            title = "Интернет",
+            subtitle = "Поиск и анализ",
             icon = Icons.Outlined.Public,
-            accent = NexusPalette.Mint,
+            accent = NexusPalette.Cyan,
             description = "Интернет-поиск не подключён. Сетевые запросы из этого интерфейса не выполняются."
         )
     )

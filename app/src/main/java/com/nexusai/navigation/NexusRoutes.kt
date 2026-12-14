@@ -1,5 +1,7 @@
 package com.nexusai.navigation
 
+import androidx.navigation.NavHostController
+
 object NexusRoutes {
     const val HOME = "home"
     const val HISTORY = "history"
@@ -11,4 +13,14 @@ object NexusRoutes {
     const val FEATURE_PATTERN = "feature/{$FEATURE_ARGUMENT}"
 
     fun feature(id: String): String = "feature/$id"
+}
+
+fun NavHostController.navigateToTab(route: String) {
+    navigate(route) {
+        popUpTo(NexusRoutes.HOME) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
 }

@@ -5,11 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,11 +26,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AttachFile
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +54,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nexusai.data.FeatureModule
 import com.nexusai.data.FeatureModules
 import com.nexusai.ui.components.CoreOrb
-import com.nexusai.ui.components.NexusLogoMark
 import com.nexusai.ui.theme.NexusPalette
 import com.nexusai.viewmodel.NexusViewModel
 import com.nexusai.viewmodel.SendRequestResult
@@ -69,6 +68,7 @@ private enum class ComposerAction {
 fun HomeScreen(
     viewModel: NexusViewModel,
     onFeatureClick: (String) -> Unit,
+    onOpenHistory: () -> Unit,
     onNotice: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -90,114 +90,29 @@ fun HomeScreen(
             .fillMaxSize()
             .background(NexusPalette.Background)
     ) {
-        HomeHeader()
-
         Column(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 22.dp)
-                    .padding(top = 10.dp)
-            ) {
-                Text(
-                    text = "ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО",
-                    color = NexusPalette.Cyan,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp,
-                    letterSpacing = 1.2.sp
-                )
+            Spacer(modifier = Modifier.height(6.dp))
 
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = "Что создаём\nсегодня?",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = NexusPalette.TextPrimary
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = "Выберите направление или оставьте идею в поле ниже.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NexusPalette.TextSecondary
-                )
-            }
-
-            Spacer(modifier = Modifier.height(2.dp))
-
-            BoxWithConstraints(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 22.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                val coreSize = minOf(maxWidth * 0.55f, 210.dp)
-                CoreOrb(modifier = Modifier.size(coreSize))
-            }
-
-            Text(
-                text = "NEXUS CORE",
-                color = NexusPalette.TextPrimary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 3.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 2.dp),
-                textAlign = TextAlign.Center
-            )
-
-            Text(
-                text = "Анимированное ядро интерфейса · ИИ не подключён",
-                color = NexusPalette.TextMuted,
-                fontSize = 10.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 5.dp),
-                textAlign = TextAlign.Center
-            )
+            CoreCard()
 
             Spacer(modifier = Modifier.height(22.dp))
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Быстрый доступ",
-                        color = NexusPalette.TextPrimary,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+            SectionTitle(text = "Что создаём сегодня?")
 
-                    Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(12.dp))
 
-                    Text(
-                        text = "4 МОДУЛЯ",
-                        color = NexusPalette.TextMuted,
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 9.sp,
-                        letterSpacing = 1.sp
-                    )
-                }
+            FeatureGrid(onFeatureClick = onFeatureClick)
 
-                Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
-                FeatureGrid(onFeatureClick = onFeatureClick)
-            }
+            RecentActionsCard(onOpenHistory = onOpenHistory)
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
         }
 
         MessageComposer(
@@ -222,97 +137,118 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeader() {
-    Row(
+private fun CoreCard() {
+    val shape = RoundedCornerShape(28.dp)
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp)
+            .clip(shape)
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        NexusPalette.SurfaceRaised,
+                        NexusPalette.Surface
+                    )
+                )
+            )
+            .border(
+                width = 1.dp,
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        NexusPalette.Violet.copy(alpha = 0.8f),
+                        NexusPalette.Outline,
+                        NexusPalette.Violet.copy(alpha = 0.4f)
+                    )
+                ),
+                shape = shape
+            )
+            .padding(vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        NexusLogoMark(modifier = Modifier.size(38.dp))
+        CoreOrb(modifier = Modifier.size(170.dp))
 
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = "NEXUS AI",
-                color = NexusPalette.TextPrimary,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 2.sp
-            )
+        Text(
+            text = "NEXUS CORE",
+            color = NexusPalette.TextPrimary,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp
+        )
 
-            Text(
-                text = "PERSONAL AI ASSISTANT",
-                color = NexusPalette.TextMuted,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 8.sp,
-                letterSpacing = 0.8.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        Spacer(modifier = Modifier.height(4.dp))
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = "Ваш ИИ-помощник и ассистент",
+            color = NexusPalette.TextSecondary,
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center
+        )
 
-        Column(
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            StatusBadge(
-                text = "DEMO",
-                foreground = NexusPalette.Warning,
-                background = NexusPalette.Warning.copy(alpha = 0.10f),
-                borderColor = NexusPalette.Warning.copy(alpha = 0.30f)
-            )
+        Spacer(modifier = Modifier.height(14.dp))
 
-            StatusBadge(
-                text = "AI NOT CONNECTED",
-                foreground = NexusPalette.TextSecondary,
-                background = NexusPalette.SurfaceRaised,
-                borderColor = NexusPalette.Outline
-            )
-        }
+        StatusPill(text = "DEMO · ИИ не подключён")
     }
 }
 
 @Composable
-private fun StatusBadge(
-    text: String,
-    foreground: Color,
-    background: Color,
-    borderColor: Color
-) {
+private fun StatusPill(text: String) {
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .background(background)
+            .background(NexusPalette.Warning.copy(alpha = 0.10f))
             .border(
                 width = 1.dp,
-                color = borderColor,
+                color = NexusPalette.Warning.copy(alpha = 0.35f),
                 shape = CircleShape
             )
-            .padding(horizontal = 8.dp, vertical = 5.dp),
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(5.dp)
-                .background(foreground, CircleShape)
+                .size(7.dp)
+                .background(NexusPalette.Warning, CircleShape)
         )
 
-        Spacer(modifier = Modifier.width(5.dp))
+        Spacer(modifier = Modifier.width(8.dp))
 
         Text(
             text = text,
-            color = foreground,
+            color = NexusPalette.Warning,
             fontFamily = FontFamily.Monospace,
-            fontSize = 8.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.3.sp,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(width = 4.dp, height = 22.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(NexusPalette.Violet)
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Text(
+            text = text,
+            color = NexusPalette.TextPrimary,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }
@@ -321,43 +257,25 @@ private fun StatusBadge(
 private fun FeatureGrid(
     onFeatureClick: (String) -> Unit
 ) {
-    val modules = FeatureModules.all
-
     Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            FeatureCard(
-                feature = modules[0],
-                modifier = Modifier.weight(1f),
-                onClick = { onFeatureClick(modules[0].id) }
-            )
-
-            FeatureCard(
-                feature = modules[1],
-                modifier = Modifier.weight(1f),
-                onClick = { onFeatureClick(modules[1].id) }
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            FeatureCard(
-                feature = modules[2],
-                modifier = Modifier.weight(1f),
-                onClick = { onFeatureClick(modules[2].id) }
-            )
-
-            FeatureCard(
-                feature = modules[3],
-                modifier = Modifier.weight(1f),
-                onClick = { onFeatureClick(modules[3].id) }
-            )
+        FeatureModules.all.chunked(2).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                rowItems.forEach { feature ->
+                    FeatureCard(
+                        feature = feature,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onFeatureClick(feature.id) }
+                    )
+                }
+            }
         }
     }
 }
@@ -370,53 +288,133 @@ private fun FeatureCard(
 ) {
     val shape = RoundedCornerShape(18.dp)
 
-    Column(
+    Row(
         modifier = modifier
             .height(100.dp)
             .clip(shape)
             .background(NexusPalette.Surface)
             .border(
                 width = 1.dp,
-                color = feature.accent.copy(alpha = 0.22f),
+                color = feature.accent.copy(alpha = 0.30f),
                 shape = shape
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
+        Column(
             modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(feature.accent.copy(alpha = 0.13f)),
-            contentAlignment = Alignment.Center
+                .weight(1f)
+                .fillMaxHeight(),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Icon(
                 imageVector = feature.icon,
                 contentDescription = null,
                 tint = feature.accent,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(26.dp)
             )
+
+            Column {
+                Text(
+                    text = feature.title,
+                    color = NexusPalette.TextPrimary,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Text(
+                    text = feature.subtitle,
+                    color = NexusPalette.TextMuted,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
 
-        Column {
+        Icon(
+            imageVector = Icons.Outlined.ChevronRight,
+            contentDescription = null,
+            tint = NexusPalette.TextSecondary,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+@Composable
+private fun RecentActionsCard(
+    onOpenHistory: () -> Unit
+) {
+    val shape = RoundedCornerShape(20.dp)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .clip(shape)
+            .background(NexusPalette.Surface)
+            .border(
+                width = 1.dp,
+                color = NexusPalette.Outline,
+                shape = shape
+            )
+            .padding(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.History,
+                contentDescription = null,
+                tint = NexusPalette.Violet,
+                modifier = Modifier.size(22.dp)
+            )
+
+            Spacer(modifier = Modifier.width(10.dp))
+
             Text(
-                text = feature.title,
+                text = "Недавние действия",
                 color = NexusPalette.TextPrimary,
-                fontSize = 12.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                modifier = Modifier.weight(1f)
             )
 
-            Text(
-                text = feature.subtitle,
-                color = NexusPalette.TextMuted,
-                fontSize = 9.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable(onClick = onOpenHistory)
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Все",
+                    color = NexusPalette.Primary,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium
+                )
+
+                Icon(
+                    imageVector = Icons.Outlined.ChevronRight,
+                    contentDescription = null,
+                    tint = NexusPalette.Primary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "Пока пусто. Здесь появятся ваши последние проекты и чаты.",
+            color = NexusPalette.TextMuted,
+            fontSize = 13.sp,
+            lineHeight = 19.sp
+        )
     }
 }
 
@@ -427,6 +425,8 @@ private fun MessageComposer(
     onSend: () -> Unit,
     onToolClick: (ComposerAction) -> Unit
 ) {
+    val shape = RoundedCornerShape(22.dp)
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -434,57 +434,33 @@ private fun MessageComposer(
             .background(NexusPalette.Background)
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 7.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "СООБЩЕНИЕ",
-                color = NexusPalette.TextSecondary,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 9.sp,
-                letterSpacing = 1.sp
-            )
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            Text(
-                text = "ИИ НЕ ПОДКЛЮЧЁН",
-                color = NexusPalette.Warning,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 8.sp,
-                letterSpacing = 0.4.sp
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(shape)
                 .background(NexusPalette.Surface)
                 .border(
                     width = 1.dp,
-                    color = NexusPalette.Outline,
-                    shape = RoundedCornerShape(20.dp)
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            NexusPalette.Violet.copy(alpha = 0.6f),
+                            NexusPalette.Outline
+                        )
+                    ),
+                    shape = shape
                 )
-                .padding(start = 10.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
-                .defaultMinSize(minHeight = 58.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
             BasicTextField(
                 value = draft,
                 onValueChange = onDraftChange,
                 modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 40.dp, max = 92.dp)
-                    .padding(horizontal = 5.dp, vertical = 7.dp),
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = NexusPalette.TextPrimary,
-                    lineHeight = 20.sp
+                    .fillMaxWidth()
+                    .heightIn(min = 28.dp, max = 96.dp),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                    color = NexusPalette.TextPrimary
                 ),
-                cursorBrush = SolidColor(NexusPalette.Cyan),
+                cursorBrush = SolidColor(NexusPalette.Primary),
                 keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Send
                 ),
@@ -496,14 +472,14 @@ private fun MessageComposer(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 24.dp),
+                            .heightIn(min = 28.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         if (draft.isEmpty()) {
                             Text(
-                                text = "Введите сообщение…",
+                                text = "Сообщение для NEXUS…",
                                 color = NexusPalette.TextMuted,
-                                fontSize = 13.sp,
+                                fontSize = 15.sp,
                                 maxLines = 1
                             )
                         }
@@ -513,94 +489,82 @@ private fun MessageComposer(
                 }
             )
 
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            IconButton(
-                onClick = onSend,
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                NexusPalette.Violet,
-                                NexusPalette.Cyan
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ComposerButton(
+                    icon = Icons.Outlined.AttachFile,
+                    description = "Прикрепить файл",
+                    onClick = { onToolClick(ComposerAction.FILE) }
+                )
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                ComposerButton(
+                    icon = Icons.Outlined.Image,
+                    description = "Добавить фото",
+                    onClick = { onToolClick(ComposerAction.IMAGE) }
+                )
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                ComposerButton(
+                    icon = Icons.Outlined.Mic,
+                    description = "Голосовой ввод",
+                    onClick = { onToolClick(ComposerAction.VOICE) }
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    NexusPalette.Purple,
+                                    NexusPalette.Violet
+                                )
                             )
                         )
+                        .clickable(onClick = onSend),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Send,
+                        contentDescription = "Отправить",
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
                     )
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Send,
-                    contentDescription = "Отправить",
-                    tint = NexusPalette.Background,
-                    modifier = Modifier.size(20.dp)
-                )
+                }
             }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 3.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ComposerTool(
-                icon = Icons.Outlined.AttachFile,
-                label = "Файл",
-                onClick = { onToolClick(ComposerAction.FILE) }
-            )
-
-            ComposerTool(
-                icon = Icons.Outlined.Image,
-                label = "Фото",
-                onClick = { onToolClick(ComposerAction.IMAGE) }
-            )
-
-            ComposerTool(
-                icon = Icons.Outlined.Mic,
-                label = "Голос",
-                onClick = { onToolClick(ComposerAction.VOICE) }
-            )
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            Text(
-                text = "ДЕМО",
-                color = NexusPalette.TextMuted,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 8.sp,
-                letterSpacing = 0.8.sp
-            )
         }
     }
 }
 
 @Composable
-private fun ComposerTool(
+private fun ComposerButton(
     icon: ImageVector,
-    label: String,
+    description: String,
     onClick: () -> Unit
 ) {
-    Row(
+    Box(
         modifier = Modifier
+            .size(40.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 5.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .background(NexusPalette.SurfaceRaised)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = label,
+            contentDescription = description,
             tint = NexusPalette.TextSecondary,
-            modifier = Modifier.size(15.dp)
-        )
-
-        Spacer(modifier = Modifier.width(4.dp))
-
-        Text(
-            text = label,
-            color = NexusPalette.TextSecondary,
-            fontSize = 9.sp
+            modifier = Modifier.size(20.dp)
         )
     }
 }

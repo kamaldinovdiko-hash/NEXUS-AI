@@ -36,6 +36,9 @@ fun NexusNavHost(
                 onFeatureClick = { moduleId ->
                     navController.navigateToModule(moduleId)
                 },
+                onOpenHistory = {
+                    navController.navigateToTab(NexusRoutes.HISTORY)
+                },
                 onNotice = onNotice
             )
         }
@@ -53,12 +56,12 @@ fun NexusNavHost(
             val projects = FeatureModules.byId("projects")
 
             PlaceholderScreen(
-                title = projects?.title ?: "Projects",
+                title = projects?.title ?: "Проекты",
                 eyebrow = "WORKSPACE / PROJECTS",
                 description = projects?.description
                     ?: "Рабочее пространство проектов пока не подключено.",
                 icon = projects?.icon ?: Icons.Outlined.FolderOpen,
-                accent = projects?.accent ?: NexusPalette.Cyan
+                accent = projects?.accent ?: NexusPalette.Primary
             )
         }
 
@@ -116,13 +119,7 @@ fun NexusNavHost(
 
 private fun NavHostController.navigateToModule(moduleId: String) {
     if (moduleId == "projects") {
-        navigate(NexusRoutes.PROJECTS) {
-            popUpTo(NexusRoutes.HOME) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navigateToTab(NexusRoutes.PROJECTS)
     } else {
         navigate(NexusRoutes.feature(moduleId)) {
             launchSingleTop = true
