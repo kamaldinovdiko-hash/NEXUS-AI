@@ -119,7 +119,7 @@ private fun NotConnectedNotice() {
             Text(
                 text = "ИИ и внешние сервисы не используются. Все инструменты ниже пока заглушки.",
                 color = NexusPalette.TextSecondary,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 lineHeight = 17.sp
             )
         }

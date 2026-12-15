@@ -34,7 +34,7 @@ fun NexusBottomNavigation(
                 label = {
                     Text(
                         text = tab.label,
-                        fontSize = 10.sp,
+                        fontSize = 12.sp,
                         maxLines = 1
                     )
                 },

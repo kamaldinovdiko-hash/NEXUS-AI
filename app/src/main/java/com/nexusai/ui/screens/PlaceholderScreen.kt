@@ -77,7 +77,7 @@ fun PlaceholderScreen(
                 text = eyebrow,
                 color = NexusPalette.TextMuted,
                 fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
+                fontSize = 12.sp,
                 letterSpacing = 0.8.sp
             )
         }
@@ -178,7 +178,7 @@ fun PlaceholderScreen(
                     text = "NOT CONNECTED",
                     color = NexusPalette.Warning,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp
                 )
@@ -207,7 +207,7 @@ fun PlaceholderScreen(
             Text(
                 text = "Внешние сервисы не вызываются. Этот экран показывает только состояние интерфейса.",
                 color = NexusPalette.TextMuted,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 lineHeight = 19.sp
             )
         }

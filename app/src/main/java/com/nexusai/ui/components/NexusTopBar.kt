@@ -84,7 +84,7 @@ fun NexusTopBar(
             Text(
                 text = subtitle,
                 color = NexusPalette.TextSecondary,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 maxLines = 1
             )
         }

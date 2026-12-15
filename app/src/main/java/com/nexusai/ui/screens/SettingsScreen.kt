@@ -181,7 +181,7 @@ private fun ProfileCard(
             Text(
                 text = "Аккаунт не подключён",
                 color = NexusPalette.TextSecondary,
-                fontSize = 13.sp
+                fontSize = 14.sp
             )
         }
 
@@ -277,7 +277,7 @@ private fun AvatarDialog(
         Text(
             text = "Функция пока не подключена. Позже: JPG, PNG, WEBP.",
             color = NexusPalette.TextMuted,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -289,7 +289,7 @@ private fun ColumnScope.DialogLabel(text: String) {
         text = text,
         color = NexusPalette.TextMuted,
         fontFamily = FontFamily.Monospace,
-        fontSize = 11.sp,
+        fontSize = 12.sp,
         letterSpacing = 1.sp,
         modifier = Modifier.padding(bottom = 4.dp)
     )
@@ -340,7 +340,7 @@ private fun OptionRow(
                 text = hint,
                 color = NexusPalette.Warning,
                 fontFamily = FontFamily.Monospace,
-                fontSize = 11.sp
+                fontSize = 12.sp
             )
         }
     }

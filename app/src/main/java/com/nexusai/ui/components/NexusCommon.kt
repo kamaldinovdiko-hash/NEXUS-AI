@@ -210,7 +210,7 @@ fun NexusListCard(
             Text(
                 text = subtitle,
                 color = NexusPalette.TextMuted,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -222,7 +222,7 @@ fun NexusListCard(
                     text = badge,
                     color = NexusPalette.Warning,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 9.sp,
+                    fontSize = 11.sp,
                     letterSpacing = 0.4.sp
                 )
             }

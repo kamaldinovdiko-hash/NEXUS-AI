@@ -160,7 +160,7 @@ private fun QuickTile(
         Text(
             text = label,
             color = NexusPalette.TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             maxLines = 1
         )
     }

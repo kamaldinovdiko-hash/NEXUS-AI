@@ -167,7 +167,7 @@ private fun CoreCard() {
             .padding(vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CoreOrb(modifier = Modifier.size(170.dp))
+        CoreOrb(modifier = Modifier.size(200.dp))
 
         Spacer(modifier = Modifier.height(6.dp))
 
@@ -220,7 +220,7 @@ private fun StatusPill(text: String) {
             text = text,
             color = NexusPalette.Warning,
             fontFamily = FontFamily.Monospace,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1
         )
@@ -328,7 +328,7 @@ private fun FeatureCard(
                 Text(
                     text = feature.subtitle,
                     color = NexusPalette.TextMuted,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -412,7 +412,7 @@ private fun RecentActionsCard(
         Text(
             text = "Пока пусто. Здесь появятся ваши последние проекты и чаты.",
             color = NexusPalette.TextMuted,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             lineHeight = 19.sp
         )
     }

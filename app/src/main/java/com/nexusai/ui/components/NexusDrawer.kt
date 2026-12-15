@@ -60,7 +60,7 @@ fun NexusDrawerContent(
                 Text(
                     text = "Больше, чем просто ИИ",
                     color = NexusPalette.TextSecondary,
-                    fontSize = 12.sp
+                    fontSize = 13.sp
                 )
             }
         }
