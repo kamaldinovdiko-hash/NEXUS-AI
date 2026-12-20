@@ -8,6 +8,7 @@ object NexusRoutes {
     const val PROJECTS = "projects"
     const val TOOLS = "tools"
     const val SETTINGS = "settings"
+    const val CHAT = "chat"
 
     const val FEATURE_ARGUMENT = "featureId"
     const val FEATURE_PATTERN = "feature/{$FEATURE_ARGUMENT}"

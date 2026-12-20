@@ -184,13 +184,13 @@ fun NexusListCard(
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(13.dp))
-                .background(accent.copy(alpha = 0.14f)),
+                .background(accent.copy(alpha = 0.85f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = accent,
+                tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
         }

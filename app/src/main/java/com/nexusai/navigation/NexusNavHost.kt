@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.nexusai.data.FeatureModules
+import com.nexusai.ui.screens.ChatScreen
 import com.nexusai.ui.screens.HistoryScreen
 import com.nexusai.ui.screens.HomeScreen
 import com.nexusai.ui.screens.PlaceholderScreen
@@ -39,8 +40,17 @@ fun NexusNavHost(
                 onOpenHistory = {
                     navController.navigateToTab(NexusRoutes.HISTORY)
                 },
+                onOpenChat = {
+                    navController.navigate(NexusRoutes.CHAT) {
+                        launchSingleTop = true
+                    }
+                },
                 onNotice = onNotice
             )
+        }
+
+        composable(NexusRoutes.CHAT) {
+            ChatScreen(viewModel = viewModel, onNotice = onNotice)
         }
 
         composable(NexusRoutes.HISTORY) {

@@ -69,20 +69,17 @@ fun HomeScreen(
     viewModel: NexusViewModel,
     onFeatureClick: (String) -> Unit,
     onOpenHistory: () -> Unit,
+    onOpenChat: () -> Unit,
     onNotice: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val handleSend: () -> Unit = {
-        val message = when (viewModel.requestSend()) {
-            SendRequestResult.EMPTY ->
-                "Сначала введите сообщение."
-
-            SendRequestResult.NOT_CONNECTED ->
-                "ИИ не подключён. Сообщение не отправлено; текст оставлен в поле."
+        when (viewModel.sendFromDraft()) {
+            SendRequestResult.EMPTY -> onNotice("Сначала введите сообщение.")
+            SendRequestResult.DEMO_REPLY -> onOpenChat()
         }
-        onNotice(message)
     }
 
     Column(
