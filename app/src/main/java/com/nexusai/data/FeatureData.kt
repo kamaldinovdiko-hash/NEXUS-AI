@@ -51,7 +51,7 @@ object FeatureModules {
             subtitle = "Поиск и анализ",
             icon = Icons.Outlined.Public,
             accent = NexusPalette.Cyan,
-            description = "Интернет-поиск не подключён. Сетевые запросы из этого интерфейса не выполняются."
+            description = "Интернет-поиск не подключён."
         )
     )
 

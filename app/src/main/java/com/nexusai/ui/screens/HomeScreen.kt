@@ -55,6 +55,7 @@ import com.nexusai.data.FeatureModule
 import com.nexusai.data.FeatureModules
 import com.nexusai.ui.components.CoreOrb
 import com.nexusai.ui.theme.NexusPalette
+import com.nexusai.viewmodel.ConnectionStatus
 import com.nexusai.viewmodel.NexusViewModel
 import com.nexusai.viewmodel.SendRequestResult
 
@@ -74,11 +75,13 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val status by viewModel.status.collectAsStateWithLifecycle()
 
     val handleSend: () -> Unit = {
         when (viewModel.sendFromDraft()) {
             SendRequestResult.EMPTY -> onNotice("Сначала введите сообщение.")
-            SendRequestResult.DEMO_REPLY -> onOpenChat()
+            SendRequestResult.DEMO_REPLY, SendRequestResult.SENT -> onOpenChat()
+            SendRequestResult.BUSY -> onNotice("Дождитесь ответа на предыдущее сообщение.")
         }
     }
 
@@ -95,7 +98,7 @@ fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(6.dp))
 
-            CoreCard()
+            CoreCard(status = status)
 
             Spacer(modifier = Modifier.height(22.dp))
 
@@ -134,7 +137,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun CoreCard() {
+private fun CoreCard(status: ConnectionStatus) {
     val shape = RoundedCornerShape(28.dp)
 
     Column(
@@ -187,19 +190,28 @@ private fun CoreCard() {
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        StatusPill(text = "DEMO · ИИ не подключён")
+        StatusPill(
+            text = when (status) {
+                ConnectionStatus.NotConfigured -> "DEMO · ИИ не подключён"
+                ConnectionStatus.Checking -> "Проверка связи…"
+                is ConnectionStatus.Online -> "ИИ подключён"
+                is ConnectionStatus.Offline -> "Нет связи с сервером"
+            },
+            online = status is ConnectionStatus.Online
+        )
     }
 }
 
 @Composable
-private fun StatusPill(text: String) {
+private fun StatusPill(text: String, online: Boolean) {
+    val tint = if (online) NexusPalette.Success else NexusPalette.Warning
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .background(NexusPalette.Warning.copy(alpha = 0.10f))
+            .background(tint.copy(alpha = 0.10f))
             .border(
                 width = 1.dp,
-                color = NexusPalette.Warning.copy(alpha = 0.35f),
+                color = tint.copy(alpha = 0.35f),
                 shape = CircleShape
             )
             .padding(horizontal = 14.dp, vertical = 7.dp),
@@ -208,14 +220,14 @@ private fun StatusPill(text: String) {
         Box(
             modifier = Modifier
                 .size(7.dp)
-                .background(NexusPalette.Warning, CircleShape)
+                .background(tint, CircleShape)
         )
 
         Spacer(modifier = Modifier.width(8.dp))
 
         Text(
             text = text,
-            color = NexusPalette.Warning,
+            color = tint,
             fontFamily = FontFamily.Monospace,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,

@@ -35,6 +35,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nexusai.viewmodel.ConnectionStatus
+import com.nexusai.viewmodel.NexusViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,8 +53,12 @@ import com.nexusai.ui.theme.NexusPalette
 
 @Composable
 fun SettingsScreen(
+    viewModel: NexusViewModel,
     onNotice: (String) -> Unit
 ) {
+    val connection by viewModel.connection.collectAsStateWithLifecycle()
+    val status by viewModel.status.collectAsStateWithLifecycle()
+    var showConnectionDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
     var showAvatarDialog by remember { mutableStateOf(false) }
 
@@ -91,8 +98,13 @@ fun SettingsScreen(
             NexusListCard(
                 icon = Icons.Outlined.Memory,
                 title = "Модель ИИ",
-                subtitle = "Не выбрана",
-                onClick = { onNotice("Модель ИИ пока не подключена.") }
+                subtitle = when {
+                    !connection.isComplete -> "Не подключена"
+                    status is ConnectionStatus.Online -> "Подключена · " + if (connection.model.isNotBlank()) "вручную" else modeLabel(connection.mode)
+                    status is ConnectionStatus.Checking -> "Проверка связи…"
+                    else -> "Нет связи с сервером"
+                },
+                onClick = { showConnectionDialog = true }
             )
 
             NexusListCard(
@@ -112,11 +124,18 @@ fun SettingsScreen(
             NexusListCard(
                 icon = Icons.Outlined.Info,
                 title = "О приложении",
-                subtitle = "Версия 1.0.0 · демо-интерфейс",
-                onClick = { onNotice("NEXUS AI 1.0.0 — демо-версия интерфейса. ИИ не подключён.") }
+                subtitle = "Версия 1.1.0",
+                onClick = { onNotice("NEXUS AI 1.1.0") }
             )
 
             Spacer(modifier = Modifier.height(6.dp))
+        }
+
+        if (showConnectionDialog) {
+            ConnectionDialog(
+                viewModel = viewModel,
+                onDismiss = { showConnectionDialog = false }
+            )
         }
 
         if (showThemeDialog) {

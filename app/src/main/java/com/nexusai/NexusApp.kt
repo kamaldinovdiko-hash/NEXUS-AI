@@ -82,7 +82,7 @@ fun NexusApp() {
                 },
                 onAboutClick = {
                     coroutineScope.launch { drawerState.close() }
-                    showNotice("NEXUS AI 1.0.0 — демо-версия интерфейса. ИИ не подключён.")
+                    showNotice("NEXUS AI 1.1.0")
                 }
             )
         }

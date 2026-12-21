@@ -66,7 +66,7 @@ fun NexusNavHost(
         }
 
         composable(NexusRoutes.SETTINGS) {
-            SettingsScreen(onNotice = onNotice)
+            SettingsScreen(viewModel = viewModel, onNotice = onNotice)
         }
 
         composable(
